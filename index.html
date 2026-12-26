@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Bestie! 🎀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #0d0b1a;
+      --bg-2: #1c1330;
+      --bg-3: #2a142d;
+      --ink: #fdf2f8;
+      --muted: #c9b8d4;
+      --pink: #ff6ba6;
+      --peach: #ff9a8b;
+      --gold: #ffe066;
+      --card: rgba(30, 22, 48, 0.72);
+      --border: rgba(255, 255, 255, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top left, var(--bg-3), var(--bg-2) 45%, var(--bg-1) 100%);
+      overflow-x: hidden;
+    }
+
+    /* Hide/show pages cleanly */
+    .page {
+      display: none;
+      min-height: 100vh;
+      position: relative;
+      z-index: 2;
+      animation: fadePage 0.7s ease both;
+    }
+    .page.active {
+      display: block;
+    }
+    .page.cover.active {
+      display: grid;
+    }
+    @keyframes fadePage {
+      from { opacity: 0; transform: scale(0.97) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* =========================================
+       PAGE 1: CUTE COVER SCREEN
+       ========================================= */
+    .cover {
+      place-items: center;
+      text-align: center;
+      padding: 28px 18px;
+      position: relative;
+    }
+    .cover-card {
+      max-width: 520px;
+      width: 100%;
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 34px;
+      padding: 42px 24px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 40px rgba(255, 107, 166, 0.15);
+      position: relative;
+    }
+    .sticker-row {
+      font-size: 3rem;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .sticker {
+      display: inline-block;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.4));
+      animation: bounceCute 2.4s ease-in-out infinite;
+    }
+    .sticker:nth-child(2) { animation-delay: 0.35s; }
+    .sticker:nth-child(3) { animation-delay: 0.7s; }
+
+    @keyframes bounceCute {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    .cover h1 {
+      margin: 8px 0 10px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      background: linear-gradient(120deg, #ff85b8, #ffd4e5, #ffe066);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.15;
+    }
+    .cover p {
+      margin: 0 auto 28px;
+      max-width: 34ch;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .btn {
+      border: 0;
+      background: linear-gradient(120deg, var(--pink), var(--peach));
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 999px;
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(255, 107, 166, 0.38);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 16px 36px rgba(255, 107, 166, 0.55);
+    }
+
+    /* Corner floating stickers on Page 1 */
+    .corner-sticker {
+      position: fixed;
+      font-size: 2.2rem;
+      opacity: 0.92;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+      animation: floatSlow 5s ease-in-out infinite alternate;
+    }
+    .c1 { top: 8%; left: 6%; }
+    .c2 { top: 8%; right: 7%; animation-delay: 1s; }
+    .c3 { bottom: 8%; left: 7%; animation-delay: 1.8s; }
+    .c4 { bottom: 8%; right: 7%; animation-delay: 0.6s; }
+    @keyframes floatSlow {
+      from { transform: translateY(0) rotate(-6deg); }
+      to { transform: translateY(-14px) rotate(6deg); }
+    }
+
+    /* =========================================
+       SPARKLE BACKGROUND (PAGE 2)
+       ========================================= */
+    .sparkle-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+      display: none;
+    }
+    .sparkle-layer.show { display: block; }
+    .sparkle {
+      position: absolute;
+      color: var(--gold);
+      opacity: 0;
+      text-shadow: 0 0 10px rgba(255, 224, 102, 0.8);
+      animation: twinkle 2.8s ease-in-out infinite;
+      user-select: none;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+      50% { opacity: 0.95; transform: scale(1.15) rotate(180deg); }
+    }
+
+    /* =========================================
+       PAGE 2: INSIDE PHOTOS, MESSAGES & BIG HEART
+       ========================================= */
+    .inside-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 64px 16px 76px;
+      display: grid;
+      gap: 32px;
+    }
+    .inside-header {
+      text-align: center;
+    }
+    .inside-header h2 {
+      margin: 0 0 8px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.8rem, 5vw, 2.7rem);
+      color: #ff9ec6;
+      text-shadow: 0 0 24px rgba(255, 107, 166, 0.3);
+    }
+    .inside-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* 5-Frame Polaroid Layout: hugs each image's own size */
+    .photo-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .polaroid {
+      width: fit-content;
+      max-width: 320px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 10px 10px 14px;
+      border-radius: 15px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.25s ease;
+    }
+    .polaroid:nth-child(odd) { transform: rotate(-1.2deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.2deg); }
+    .polaroid:hover { transform: scale(1.03) rotate(0deg); }
+
+    .photo-slot {
+      width: fit-content;
+      max-width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .photo-slot img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 360px;
+    }
+    .caption {
+      font-family: "Fredoka", sans-serif;
+      color: #2c1b30;
+      font-size: 0.9rem;
+      line-height: 1.25;
+    }
+
+    /* Neat phone scrapbook layout */
+    @media (max-width: 700px) {
+      .photo-grid {
+        gap: 12px;
+      }
+      .polaroid {
+        max-width: calc(50% - 8px);
+        padding: 8px 8px 11px;
+        border-radius: 13px;
+      }
+      .polaroid:nth-child(odd) { transform: rotate(-0.8deg); }
+      .polaroid:nth-child(even) { transform: rotate(0.8deg); }
+      .photo-slot {
+        margin-bottom: 8px;
+        border-radius: 8px;
+      }
+      .photo-slot img {
+        max-height: 240px;
+      }
+      .caption {
+        font-size: 0.78rem;
+      }
+    }
+
+    /* Message Cards */
+    .msg-card {
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px 22px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+    .msg-card h3 {
+      margin: 0 0 12px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.45rem;
+      color: #ff9ec6;
+    }
+    .msg-card p {
+      margin: 0 auto;
+      max-width: 58ch;
+      line-height: 1.75;
+      color: var(--ink);
+      font-size: 0.98rem;
+    }
+
+    /* Big Popping Heart Finale */
+    .heart-finale {
+      text-align: center;
+      padding: 32px 16px 16px;
+    }
+    .big-heart {
+      font-size: 5.5rem;
+      display: inline-block;
+      cursor: pointer;
+      filter: drop-shadow(0 0 28px rgba(255, 107, 166, 0.65));
+      animation: heartbeat 1.3s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.18); }
+      45% { transform: scale(1.04); }
+      65% { transform: scale(1.22); }
+    }
+    .heart-finale h2 {
+      margin: 10px 0 6px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      color: #ff85b8;
+      text-shadow: 0 0 22px rgba(255, 107, 166, 0.35);
+    }
+    .heart-finale p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .back-btn {
+      background: transparent;
+      border: 2px solid var(--pink);
+      color: var(--pink);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .back-btn:hover {
+      background: var(--pink);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sparkles (shown only on Page 2) -->
+  <div class="sparkle-layer" id="sparkleLayer"></div>
+
+  <!-- ================= PAGE 1: CUTE COVER ================= -->
+  <section class="page active cover" id="page1">
+    <div class="corner-sticker c1">🐼💖</div>
+    <div class="corner-sticker c2">🎀😍</div>
+    <div class="corner-sticker c3">🐱🌹</div>
+    <div class="corner-sticker c4">💖✨</div>
+
+    <div class="cover-card">
+      <div class="sticker-row">
+        <span class="sticker">🐱</span>
+        <span class="sticker">🎂</span>
+        <span class="sticker">🐼</span>
+      </div>
+      <h1>Happy Birthday,Sweetheart!</h1>
+      <p>Gremlin-approved nonsense inside. Proceed with caution. 😁✨</p>
+      <button class="btn" id="openBtn" type="button">Unleash the gremlin 🐱💌
+        (Open!)</button>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 2: INSIDE ================= -->
+  <section class="page" id="page2">
+    <div class="inside-wrap">
+      <div class="inside-header">
+        <h2>✨ Our Little Memory Corner ✨</h2>
+        <p>Scrolling down with all my love, just for your special day.</p>
+      </div>
+
+      <!-- 5 Polaroid Photo Slots -->
+      <div class="photo-grid">
+        <div class="polaroid">
+          <div class="photo-slot">
+            <img src="pic1.jpg.jpeg" alt="Memory 1" />
+          </div>
+          <div class="caption">My favorite smile 💕</div>
+        </div>
+
+        <div class="polaroid">
+          <div class="photo-slot">
+            <img src="pic2.jpg.jpeg" alt="Memory 2" />
+          </div>
+          <div class="caption">Partners in crime 🐼🐱</div>
+        </div>
+
+        <div class="polaroid">
+          <div class="photo-slot">
+            <img src="pic3.jpg.jpeg" alt="Memory 3" />
+          </div>
+          <div class="caption">Core memory forever ✨</div>
+        </div>
+
+        <div class="polaroid">
+          <div class="photo-slot">
+            <img src="pic4.jpg.jpeg" alt="Memory 4" />
+          </div>
+          <div class="caption">Pure chaos &amp; laughs 😂</div>
+        </div>
+
+        <div class="polaroid">
+          <div class="photo-slot">
+            <img src="pic5.jpg.jpeg" alt="Memory 5" />
+          </div>
+          <div class="caption">Forever grateful for you 🎀</div>
+        </div>
+      </div>
+
+      <!-- Your Beautiful Messages -->
+      <div class="msg-card">
+        <h3>To My Favorite Human 🎀</h3>
+        <p>
+          Happy Birthday to the human who turns my boring days into plot twists 🎂✨ Thanks for being my unpaid therapist 🧠💸, my loudest hype squad 📣💖, and the sole reason my camera roll is completely unhinged 📸🙈—seriously, some of those old photos belong in a museum (or a vault).
+
+Beneath all the chaos, snacks 🍟, and inside jokes are the moments I secretly replay the most: our late-night rants 🌙💬, the honest talks that grounded me, and that rare comfort of a friendship that never needs explaining 🐼🐱. Watching us grow up and still laugh like kids feels like my favorite timeline. Wishing you soft mornings ☀️, big wins 🏆, good health, peace, glow-ups 🎀, and every quiet dream your heart’s been holding onto—no matter how busy life gets, I’m always in your corner 💌💕....Once again yapppieeeeeee birthday to the queen who turned 19 this year yet still a 9yrs old kid for me😽♥️..!! I can’t believe we’ve been together till today after all these distances n long list of frnds we’ve made 🥹 May our bond be like this or even more stronger than before tilll death n reach till akhirah n Jannah Aameeen 🥺✨I’m really grateful to Allah for giving me this beautiful therapy when I need the most 🤍..! I won lie ive got the huge list of frnds yet idk y nobody makes me feel better like ur presence does🥺 I really miss u n sometimes wonder that if we were together rn sitting next to each other in classs n gossiping about the world around us how fantastic it would’ve been😌..!! I Don wan to say it all cz Ik how u gonna react after meeting me 😒😹 thats y I’m shy to say it alll out loud!!🙈…Well u can thank me later for having me as ur best friend Ik ur lucky enough to have me 😁👻..!
+May Allah blesss u with all the happiness throughout your life n keep u happy always♥️ May he fulfill all ur halal dreams n May he blessss u with a goooooooddddd husband who’s basically my jeeju ofc so that u can give me good gifts Everytime hehe 😝..! Aameeennnn 🥀✨…! Once again Happy Birthday to My girl 🥺 u mean everything to me 🤗🤍..!
+
+This is the smalll effort I made today for u even if u didnot like this jus accept this cz I MADE IT!! 😌😛  Ik it’s not pretty n goood but felt like doing it thats y i did …sorrryy if any bugs in this ✌🏻..!! Love ya😽♥️...!!!
+        </p>
+      </div>
+
+      <!-- Big Heart Popping Finale -->
+      <div class="heart-finale">
+        <div class="big-heart" title="Happy Birthday!">❤️</div>
+        <h2>I Love You, Miss.Alfaaaaa!💝</h2>
+        <p>Happy Birthday again, bestie! Always here for you. 👩‍❤️‍👩✨</p>
+        <button class="back-btn" id="backBtn" type="button">← Back to Cover</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const page1 = document.getElementById("page1");
+    const page2 = document.getElementById("page2");
+    const sparkleLayer = document.getElementById("sparkleLayer");
+
+    // Generate twinkling sparkles once for Page 2
+    const symbols = ["✨", "⭐", "⋆", "✦", "💖"];
+    for (let i = 0; i < 40; i++) {
+      const s = document.createElement("span");
+      s.className = "sparkle";
+      s.textContent = symbols[i % symbols.length];
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.top = Math.random() * 100 + "vh";
+      s.style.fontSize = (0.7 + Math.random() * 1.1) + "rem";
+      s.style.animationDelay = (Math.random() * 2.8) + "s";
+      s.style.animationDuration = (2.2 + Math.random() * 2) + "s";
+      sparkleLayer.appendChild(s);
+    }
+
+    // Move from Cover (Page 1) to Inside (Page 2)
+    document.getElementById("openBtn").addEventListener("click", () => {
+      page1.classList.remove("active");
+      page2.classList.add("active");
+      sparkleLayer.classList.add("show");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Optional back button to replay the surprise
+    document.getElementById("backBtn").addEventListener("click", () => {
+      page2.classList.remove("active");
+      sparkleLayer.classList.remove("show");
+      page1.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
